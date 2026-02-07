@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnPro Global | Secure Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+
+    <div id="payoutToast" class="mini-toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <div class="toast-content">
+            <p id="toastUser">User ***423</p>
+            <span id="toastAmount">Withdrew $15.50 via InstaPay</span>
+        </div>
+    </div>
+
+    <div class="top-bar">
+        <div class="live-indicator">● <span id="liveText">Live Activity</span></div>
+        <div class="controls">
+            <button onclick="toggleLanguage()" class="ctrl-btn"><i class="fa-solid fa-globe"></i> <span id="langName">العربية</span></button>
+            <button onclick="toggleTheme()" class="ctrl-btn" id="themeBtn"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </div>
+
+    <div id="authPage" class="full-screen">
+        <div class="auth-card">
+            <div class="brand-logo"><i class="fa-solid fa-building-columns"></i> Earn<span>Pro</span></div>
+            <h2 id="logTitle">Member Login</h2>
+            
+            <div class="registered-count">
+                <i class="fa-solid fa-users"></i> <span id="userCount">642</span> Users Online
+            </div>
+
+            <div class="field">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="userEmail" placeholder="example@gmail.com">
+            </div>
+            <div class="field">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="userPass" placeholder="Password">
+            </div>
+            
+            <p id="authError" class="err-box"></p>
+            <button onclick="validateAndStart()" class="main-btn" id="loginBtn">Login & Claim Bonus</button>
+            <div class="security-tag"><i class="fa-solid fa-shield-halved"></i> 256-bit SSL Secure Encryption</div>
+        </div>
+    </div>
+
+    <div id="mainApp" class="app-container" style="display: none;">
+        <header class="app-header">
+            <div class="logo">EarnPro <span>Dash</span></div>
+            <div class="user-badge">
+                <span id="welcomeUser">User</span> <i class="fa-solid fa-circle-user"></i>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="t-btn active" onclick="switchTab('tasks', this)" id="tabTasks"><i class="fa-solid fa-list-check"></i> Tasks</button>
+            <button class="t-btn" onclick="switchTab('withdraw', this)" id="tabWithdraw"><i class="fa-solid fa-money-bill-transfer"></i> Withdraw</button>
+        </div>
+
+        <section id="tasksTab" class="content-tab">
+            <div class="balance-card">
+                <h4 id="balLabel">Available Balance</h4>
+                <div class="price" id="balanceVal">$1.00</div>
+                <div class="progress-box">
+                    <p id="progText">Withdrawal Progress: 10%</p>
+                    <div class="bar"><div class="fill" style="width: 10%;"></div></div>
+                </div>
+            </div>
+
+            <div class="task-list">
+                <div class="task-item">
+                    <div class="t-info">
+                        <h4 id="tName">Premium Video Ad</h4>
+                        <p id="tReward">Reward: $0.05</p>
+                    </div>
+                    <a href="https://shrinkme.click/MyLink2026" target="_blank" class="t-action" id="btnEarn">Earn</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="withdrawTab" class="content-tab" style="display: none;">
+            <div class="withdraw-form">
+                <h3 id="wTitle">Select Gateway</h3>
+                <div class="gateways-mini">
+                    <label class="gate"><input type="radio" name="pay" checked> Wallet</label>
+                    <label class="gate"><input type="radio" name="pay"> InstaPay</label>
+                    <label class="gate"><input type="radio" name="pay"> PayPal</label>
+                    <label class="gate"><input type="radio" name="pay"> Bank</label>
+                </div>
+                <input type="text" placeholder="Enter Details" class="w-input" id="wInput">
+                <button onclick="triggerWithdrawError()" class="main-btn" id="btnConfirm">Confirm</button>
+                <div id="wError" class="w-alert">Minimum threshold ($10.00) not reached.</div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
